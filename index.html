@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Bloom para docentes</title>
+<meta name="claude:search" content="Página en español para entrenar a docentes universitarios en la taxonomía de Bloom revisada. El docente escribe un objetivo y ve su nivel cognitivo en una escalera, consulta qué niveles usar en cada momento de clase, recibe objetivos recomendados según la actividad y revisa la alineación entre carta descriptiva, objetivo, actividad y evaluación. Incluye práctica con retroalimentación. Colores de lápiz: amarillo, grafito y rojo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1a20);--ink:light-dark(#23222b,#f6f2e6);--soft:light-dark(#5a5866,#bdb8c6);--hero:light-dark(#ffc62e,#2a2831);--heroink:light-dark(#23222b,#fff6da);--step:light-dark(#23222b,#ffc62e);--stepink:light-dark(#fff,#23222b);--red:light-dark(#c9252b,#ff7a78);--redink:light-dark(#fff,#2a0c0c);--pale:light-dark(#fff3cd,#2a2831);--line:light-dark(#23222b,#6d6978);--field:light-dark(#fff,#121116);--off:light-dark(#ece9e1,#35323d);--ok:light-dark(#1b5e9b,#8cc4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+.hero{background:var(--hero);color:var(--heroink);padding-top:20px}
+.pale{background:var(--pale)}
+h1,h2,h3{font-family:Gabarito,"Trebuchet MS",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px}
+p{margin:10px 0;max-width:68ch}.band>.lead{margin:12px auto 28px;max-width:1240px}.lead span{display:block;max-width:68ch}
+nav{display:flex;gap:4px 22px;overflow-x:auto;padding-bottom:20px}
+nav a{flex:none;color:inherit;font-weight:700;padding:10px 0;text-underline-offset:5px}
+label{display:block;font-weight:700;margin:0 0 6px}
+input,textarea,select,button{font:inherit;font-size:17px;color:var(--ink)}
+input,textarea,select{width:100%;min-height:48px;padding:11px 12px;background:var(--field);border:2px solid var(--line);border-radius:6px}
+textarea{resize:vertical;display:block}
+button{min-height:46px;padding:9px 18px;border:2px solid var(--line);border-radius:6px;background:var(--field);font-weight:700;cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);color:var(--redink)}
+:focus-visible{outline:3px solid var(--ok);outline-offset:3px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.f{margin-bottom:16px}
+small,.small{font-size:14px;line-height:1.45}
+.stairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:4px;align-self:end;height:clamp(290px,36vw,400px)}
+.stairs button{border:0;border-radius:4px 4px 0 0;background:var(--step);color:var(--stepink);display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:12px 4px 8px 10px;height:100%;text-align:left}
+.stairs b{font:700 30px/1 Gabarito,sans-serif}.stairs span{writing-mode:vertical-rl;margin-top:8px;font-size:17px;line-height:1.1}
+.stairs .on{background:var(--red);color:var(--redink)}
+.hero{padding-bottom:0}.hero .two{align-items:stretch}.hero .left{padding-bottom:36px}
+.res{background:var(--bg);color:var(--ink)}
+.verd{font:700 clamp(24px,3vw,32px)/1.15 Gabarito,sans-serif;margin:0 0 10px}
+.note{margin:8px 0;padding:0;list-style:none}.note li{padding:9px 0;border-top:1px solid var(--off)}
+.sug{display:grid;gap:10px;margin-top:12px}
+.sug div{background:var(--pale);padding:14px 16px;border-radius:6px}.pale .sug div{background:var(--bg)}
+.sug b{display:block;color:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px!important}
+[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.verbs{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:20px;font-weight:700;margin:8px 0 20px}
+dl{margin:0}dt{font-weight:700;margin-top:14px}dd{margin:2px 0 0;max-width:62ch}
+.moms{display:grid;gap:34px}.mom{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:18px 28px;border-top:2px solid var(--line);padding-top:18px}
+.mini{display:flex;align-items:flex-end;gap:3px;height:54px;margin:6px 0 8px}.mini i{flex:1;max-width:26px;background:var(--off)}.mini i.on{background:var(--red)}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px;margin-bottom:26px!important}
+.rec{display:grid;grid-template-columns:180px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:10px 28px;padding:20px 0;border-top:2px solid var(--line)}
+.rec h3{font-size:20px}.rec p{margin:0}.rec .o{font-size:19px;font-weight:700}.rec em{font-style:normal;display:block;font-size:14px;color:var(--soft)}.rec button{margin-top:12px}
+.tag{font-size:15px;font-weight:700}.tag.y{color:var(--red)}
+.warn{border:2px solid var(--red);border-radius:6px;padding:14px 16px;margin-bottom:22px!important}
+.map{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:4px;font-size:15px}
+.map .h{font-weight:700;padding:4px 2px;font-size:14px;line-height:1.2;align-self:end;overflow-wrap:normal}.map .l{padding:9px 8px 9px 0;font-size:15px}
+.map i{background:var(--off);border-radius:3px;min-height:42px}.map i.on{background:var(--step)}.map i.goal{background:var(--red)}
+.quiz{max-width:860px;margin-left:0}.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.opts.long{grid-template-columns:minmax(0,1fr)}.opts button{text-align:left}
+.opts .good{background:var(--ok);color:var(--bg);opacity:1}.opts .bad{border-color:var(--red);color:var(--red)}
+.q{font:700 clamp(23px,3vw,30px)/1.25 Gabarito,sans-serif;max-width:32em}
+a{color:inherit}
+@media(max-width:860px){.two,.rec{grid-template-columns:minmax(0,1fr)}.hero .left{padding-bottom:0}.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mom{grid-template-columns:repeat(3,minmax(0,1fr))}.mom>:first-child{grid-column:1/-1}.stairs{height:270px}}
+@media(max-width:600px){.tools,.mom{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stairs button{padding-left:7px}.map .h{font-size:12px}.map .l{font-size:14px;padding-right:4px}}
+</style></head><body>
+
+<section class="band hero" id="identificar">
+<nav aria-label="Secciones"><a href="#identificar">Identificar</a><a href="#niveles">Niveles</a><a href="#momentos">Momentos de clase</a><a href="#recomendar">Objetivo por actividad</a><a href="#alinear">Alineación</a><a href="#practicar">Práctica</a></nav>
+<div class="two"><div class="left">
+<h1>¿Qué nivel de Bloom pide tu objetivo de clase?</h1>
+<p>Escríbelo como aparece en tu planeación. La escalera marca el nivel cognitivo y abajo verás si corresponde al semestre.</p>
+<div class="f"><label for="obj">Objetivo de clase</label><textarea id="obj" rows="3">Conocer los indicadores financieros de un proyecto de inversión</textarea></div>
+<div class="f"><label for="sem">Semestre del grupo</label><select id="sem"></select></div>
+<p class="small">El objetivo que aparece es un ejemplo. Cámbialo por el tuyo.</p>
+</div><div class="stairs" id="stairs" role="group" aria-label="Niveles de Bloom, del 1 al 6"></div></div>
+</section>
+<section class="band res" aria-live="polite"><div class="two"><div id="diag"></div><div id="ups"></div></div></section>
+
+<section class="band pale" id="niveles"><h2>Los seis niveles y cómo se reconocen</h2>
+<p class="lead"><span>Fíjate en lo que el estudiante hace con el contenido. El verbo orienta, pero la tarea decide el nivel.</span></p>
+<div class="tabs" id="ltabs"></div><div class="two" id="ldet" aria-live="polite"></div></section>
+
+<section class="band" id="momentos"><h2>Qué nivel usar en cada momento de la clase</h2>
+<p class="lead"><span>Los niveles bajos no sobran en los últimos semestres: sirven para arrancar. El problema aparece cuando la clase termina ahí. Las barras rojas marcan los niveles sugeridos, de Recordar a Crear.</span></p>
+<div class="moms" id="moms"></div></section>
+
+<section class="band pale" id="recomendar"><h2>Elige la actividad y obtén el objetivo</h2>
+<p class="lead"><span>Cada objetivo viene con la evidencia que debe entregar el estudiante y el instrumento para evaluarla.</span></p>
+<div class="tools"><div><label for="act">Actividad que quieres hacer</label><select id="act"></select></div><div><label for="tema">Tema de la clase</label><input id="tema" value="los indicadores financieros de un proyecto de inversión"></div><div><label for="sem2">Semestre del grupo</label><select id="sem2"></select></div></div>
+<div id="recs" aria-live="polite"></div></section>
+
+<section class="band" id="alinear"><h2>Revisa si tu clase está alineada</h2>
+<p class="lead"><span>Copia el propósito de la carta descriptiva y compáralo con tu objetivo, tu actividad y tu evaluación. El ejemplo muestra una clase desalineada.</span></p>
+<div class="two"><div>
+<div class="f"><label for="carta">Propósito u objetivo en la carta descriptiva</label><textarea id="carta" rows="3">Evaluar la viabilidad financiera de un proyecto de inversión</textarea></div>
+<div class="f"><label for="aobj">Objetivo de la clase</label><textarea id="aobj" rows="3">Comprender los indicadores financieros de un proyecto de inversión</textarea></div>
+<div class="f"><label for="aact">Actividad</label><select id="aact"></select></div>
+<div class="f"><label for="aeva">Evaluación</label><select id="aeva"></select></div>
+<div class="f"><label for="sem3">Semestre del grupo</label><select id="sem3"></select></div>
+</div><div><div class="map" id="map" role="img"></div><p class="small">En rojo, el nivel que pide la carta descriptiva. En las demás columnas, el nivel o los niveles que cubre cada elemento.</p></div></div>
+<div id="ares" aria-live="polite" style="margin-top:28px"></div>
+<p><button class="main" id="copy">Copiar diagnóstico</button> <span id="copied" role="status"></span></p></section>
+
+<section class="band pale" id="practicar"><h2>Practica con situaciones de aula</h2><div class="quiz" id="quiz" aria-live="polite" style="margin-top:24px"></div></section>
+
+<section class="band"><h2>Criterios y límites de esta página</h2><div class="two" style="margin-top:14px"><div>
+<p>Se usa la taxonomía revisada de Anderson y Krathwohl (2001). «Conocer», de la versión original, se trata aquí como Recordar.</p>
+<p>La sugerencia por semestre es un criterio de esta página, pensado para educación superior: Recordar a Aplicar al inicio de la carrera, Aplicar y Analizar a la mitad, y Analizar a Crear al final. Tu programa manda si indica otra cosa.</p>
+<p>El análisis funciona por reglas sobre el verbo y algunas palabras clave. No interpreta el texto como lo haría un asesor pedagógico, así que tómalo como una primera revisión.</p></div><div>
+<h3>Fuentes consultadas</h3><ul class="note"><li><a href="https://cise.espol.edu.ec/sites/cise.espol.edu.ec/files/pictures/Taxonomi%CC%81a%20de%20Bloom%20CISE%20ESPOL.pdf">CISE, ESPOL. Taxonomía de Bloom</a>: banco de verbos y verbos ambiguos.</li><li><a href="https://didacta.uniandes.edu.co/wp-content/uploads/2024/05/Resultados-de-aprendizaje-y-objetivos-de-ensenanza_compressed.pdf">Universidad de los Andes. Resultados de aprendizaje y objetivos de enseñanza</a>: estructura de verbo, objeto y contexto.</li><li><a href="https://www.ceide.unam.mx/wp-content/uploads/2024/08/Capitulo-36-ALINEAMIENTO-DEL-CURRICULO.pdf">Contreras Michel y Sánchez Mendiola. Alineamiento del currículo, métodos de enseñanza y evaluación</a>: relación entre objetivos, actividades y evaluación.</li></ul></div></div></section>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.toLowerCase().replace(/ñ/g,'\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0001/g,'ñ');
+const contr=s=>s.replace(/\bde el\b/g,'del').replace(/\ba el\b/g,'al');
+const L=[,
+{n:'Recordar',q:'Recupera información tal como la aprendió.',v:'definir enumerar listar nombrar citar mencionar reconocer identificar señalar localizar repetir memorizar',p:'¿Cuáles son los cinco indicadores que vimos la clase pasada?',e:'Cuestionario breve, lista, definición, etiquetado de un esquema.',c:'Es memoria si la respuesta ya estaba escrita en el libro o en las diapositivas.',m:'Los primeros minutos, para activar lo que ya saben.'},
+{n:'Comprender',q:'Explica el significado con sus propias palabras.',v:'explicar describir resumir interpretar ejemplificar clasificar parafrasear ilustrar inferir relacionar comprender',p:'¿Cómo le explicarías este indicador a alguien que no estudió la carrera?',e:'Resumen propio, ejemplo original, mapa conceptual, explicación oral.',c:'Pide un ejemplo nuevo. Si solo repite el tuyo, sigue en Recordar.',m:'El inicio y la primera parte del desarrollo, al presentar un concepto nuevo.'},
+{n:'Aplicar',q:'Usa un procedimiento en una situación concreta.',v:'aplicar calcular resolver ejecutar utilizar implementar demostrar operar emplear practicar realizar',p:'Con estos datos, ¿qué resultado da el indicador?',e:'Ejercicio resuelto, práctica de laboratorio, demostración, procedimiento ejecutado.',c:'El estudiante sabe qué método usar, y lo que se observa es si lo usa bien.',m:'El desarrollo, durante la práctica guiada y la práctica independiente.'},
+{n:'Analizar',q:'Separa las partes y descubre cómo se relacionan.',v:'analizar comparar contrastar diferenciar examinar descomponer diagnosticar investigar categorizar correlacionar discriminar',p:'¿Qué factores explican que dos proyectos parecidos den resultados opuestos?',e:'Informe de caso, diagnóstico, cuadro comparativo con conclusiones, análisis de causas.',c:'Hay que encontrar relaciones que el material no dice de forma explícita.',m:'El centro del desarrollo, con casos, datos o documentos reales.'},
+{n:'Evaluar',q:'Emite un juicio y lo sostiene con criterios.',v:'evaluar juzgar argumentar justificar criticar defender validar valorar recomendar seleccionar priorizar sustentar',p:'¿Cuál de las dos opciones recomiendas, y con qué criterios?',e:'Dictamen, debate, ensayo argumentativo, coevaluación con rúbrica.',c:'Una opinión sin criterios no es evaluar. Pide siempre el criterio y la evidencia.',m:'El final del desarrollo y el cierre, cuando ya hay algo analizado que juzgar.'},
+{n:'Crear',q:'Produce algo nuevo que integra lo aprendido.',v:'crear diseñar proponer formular planificar construir desarrollar elaborar generar proyectar rediseñar idear producir',p:'¿Qué propuesta harías para esta empresa, con sus restricciones reales?',e:'Proyecto, prototipo, plan de intervención, protocolo de investigación, propuesta.',c:'El producto exige decisiones propias. Llenar un formato no es crear.',m:'Proyectos de varias sesiones. En una clase, el desarrollo final y la presentación de avances.'}];
+const S={ini:['Primeros semestres',[1,2,3]],med:['Semestres intermedios',[3,4]],fin:['Últimos semestres',[4,5,6]]};
+const names=a=>{const x=a.map(i=>L[i].n);return x.length<2?x[0]:x.slice(0,-1).join(', ')+(/^i/i.test(x.at(-1))?' e ':' o ')+x.at(-1)};
+
+/* verbos */
+const V={};L.forEach((l,i)=>l&&l.v.split(' ').forEach(v=>V[v]=i));
+const more={1:'conocer recordar enunciar registrar etiquetar reproducir evocar saber indicar',2:'entender asociar exponer representar traducir distinguir discutir comentar',3:'usar manipular programar modelar configurar adaptar experimentar preparar gestionar procesar completar hacer',4:'descomponer indagar explorar detectar caracterizar determinar deconstruir organizar',5:'dictaminar calificar estimar corroborar auditar comprobar revisar cuestionar verificar decidir elegir concluir',6:'innovar inventar planear integrar transformar optimizar estructurar concebir componer redactar sintetizar'};
+for(const i in more)more[i].split(' ').forEach(v=>V[v]=+i);
+const VAGO=['conocer','saber','entender','comprender','aprender','estudiar','reflexionar','familiarizar','apreciar','valorar'];
+['aprender','estudiar','familiarizar'].forEach(v=>V[v]=1);['reflexionar','apreciar'].forEach(v=>V[v]=2);
+const DOBLE={comparar:'Comprender o Analizar',diferenciar:'Comprender o Analizar',clasificar:'Comprender o Analizar',relacionar:'Comprender o Analizar',interpretar:'Comprender o Analizar',justificar:'Comprender o Evaluar',argumentar:'Analizar o Evaluar',determinar:'Analizar o Evaluar',seleccionar:'Aplicar o Evaluar',desarrollar:'Aplicar o Crear',elaborar:'Aplicar o Crear',construir:'Aplicar o Crear',describir:'Recordar o Comprender',identificar:'Recordar o Analizar',verificar:'Analizar o Evaluar',integrar:'Aplicar o Crear',producir:'Aplicar o Crear',valorar:'Evaluar, si se dan criterios',organizar:'Comprender o Analizar',diagnosticar:'Analizar o Evaluar',modelar:'Aplicar o Crear'};
+const IRR={conocer:'conozca conozcan conoce',reconocer:'reconozca reconozcan reconoce',saber:'sepa sepan sabe sabra sabran',resolver:'resuelve resuelven resuelva resuelvan',demostrar:'demuestra demuestren demuestre',construir:'construye construyen construya construyan',proponer:'propone proponen proponga propongan propondra propondran',exponer:'expone exponga expondra',componer:'compone componga compondra',descomponer:'descompone descomponga descompondra',producir:'produce produzca produzcan',reproducir:'reproduce reproduzca',traducir:'traduce traduzca',elegir:'elige elija elijan',distinguir:'distingue distinga distingan',entender:'entiende entiendan entienda',defender:'defiende defienda defiendan',inferir:'infiere infiera infieran',hacer:'hace haga hagan hara haran',concluir:'concluye concluya',transferir:'transfiere transfiera',comprobar:'comprueba compruebe'};
+const STRONG={},WEAK={};
+for(const v in V){const r=v.slice(0,-2),n=norm(v);[n,n+'a',n+'an',n+'se'].forEach(f=>STRONG[f]=v);
+ const ar=v.endsWith('ar'),s=ar?r.replace(/c$/,'qu').replace(/g$/,'gu').replace(/z$/,'c'):r;
+ (ar?[r+'a',r+'an',s+'e',s+'en']:[r+'e',r+'en',r+'a',r+'an']).forEach(f=>WEAK[norm(f)]=v);
+ (IRR[v]||'').split(' ').forEach(f=>f&&(WEAK[f]=v))}
+const SUJ=/^(estudiantes?|alumnos?|alumnas?|alumnado|participantes?|egresad[oa]s?|grupo|aprendiz|aprendices|se)$/;
+const LOWOBJ=[[/^(una? |las? |los? )?(listas?|listados?|glosarios?)\b/,1],[/^(una? |las? |los? )?(resumen|resumenes|mapas? conceptual|mapas? mental|cuadros? sinoptico|lineas? del tiempo|sintesis|fichas?|parafrasis)/,2],[/^(una? |las? |los? )?(ejercicios?|calculos?)\b/,3]];
+function parse(t){
+ const toks=[...t.matchAll(/[\p{L}]+/gu)].map(m=>({w:norm(m[0]),i:m.index,e:m.index+m[0].length})),hit=[];let conj=0;
+ toks.forEach((k,j)=>{const p=toks[j-1]?.w||'';let v=Object.hasOwn(STRONG,k.w)?STRONG[k.w]:0;
+  if(!v&&(j===0||SUJ.test(p)||(conj&&/^[ye]$/.test(p)))&&Object.hasOwn(WEAK,k.w)){v=WEAK[k.w];conj=1}
+  if(v)hit.push({v,l:V[v],i:k.i,e:k.e})});
+ if(!hit.length){const u=toks.find((k,j)=>(j===0||SUJ.test(toks[j-1].w))&&/(ar|er|ir|ara|era|ira)$/.test(k.w)&&k.w.length>4);return{l:0,u:u&&t.slice(u.i,u.e)}}
+ const h=hit[0],rest=t.slice(h.e).trim(),nr=norm(rest);let l=h.l,why='';
+ if(V[h.v]===6||['realizar','hacer','preparar'].includes(h.v))for(const[re,x]of LOWOBJ)if(re.test(nr)&&x<l){why=`El verbo «${h.v}» suele ser de ${L[l].n}, pero el producto que pides corresponde a ${L[x].n}.`;l=x;break}
+ if(['identificar','reconocer','señalar'].includes(h.v)&&/^(las? |los? )?(causas?|errores|supuestos|patrones|relaciones|contradicciones|inconsistencias|fallas?)\b/.test(nr)){l=4;why='Encontrar causas, errores o relaciones exige analizar, aunque el verbo parezca de Recordar.'}
+ const skill=/^(las? |los? |el |un )?(habilidad|habilidades|conocimientos?|competencias?|pensamiento)\b/.test(nr);
+ if(skill&&h.v==='desarrollar')return{l:0,gen:1};
+ let topic=rest.split(/\s+(?:para|mediante|a trav[eé]s de|por medio de|con el fin de|a fin de)\s|[.;:]/i)[0];
+ const second=hit.slice(1).filter(x=>x.v!==h.v);
+ if(second[0])topic=topic.split(new RegExp('(?:^|\\s+)(?:y|e)\\s+(?='+t.slice(second[0].i,second[0].e)+')','i'))[0];
+ topic=topic.replace(/[,\s]+$/,'');
+ return{l,v:h.v,why,skill,second,topic,words:toks.length,vago:VAGO.includes(h.v),bare:!topic}}
+const UP={1:'Enumerar {t}',2:'Explicar {t} con un ejemplo propio',3:'Aplicar {t} en un ejercicio con datos reales',4:'Analizar {t} en un caso real, para explicar sus causas y relaciones',5:'Evaluar {t} en un caso real, con criterios explícitos y evidencia',6:'Diseñar una propuesta para un contexto real que integre {t}'};
+const fill=(s,t)=>esc(contr(s.replaceAll('{t}',t||'el tema de la clase')));
+
+/* actividades: nivel -> [objetivo, evidencia, instrumento] */
+const A=[
+['Exposición del profesor',{1:['Identificar los elementos principales de {t}','Respuestas a preguntas breves al final','Cuestionario de salida'],2:['Explicar {t} con un ejemplo propio','Explicación escrita de un párrafo','Lista de cotejo: idea correcta y ejemplo original']},'Haz una pausa a la mitad y entrega un caso breve para que lo analicen en parejas.'],
+['Lectura y discusión guiada',{2:['Interpretar las ideas centrales de una lectura sobre {t}','Resumen con palabras propias','Lista de cotejo'],4:['Contrastar las posturas de dos autores sobre {t}','Cuadro comparativo con conclusión','Rúbrica: criterios de comparación y conclusión'],5:['Juzgar la solidez de los argumentos de una lectura sobre {t}','Reseña crítica','Rúbrica: criterios, evidencia y postura']}],
+['Mapa conceptual u organizador',{2:['Relacionar los conceptos clave de {t} en un mapa conceptual','Mapa con conectores explícitos','Rúbrica: jerarquía y conectores'],4:['Descomponer {t} en sus factores y relaciones de causa','Diagrama de causas con explicación','Rúbrica: relaciones justificadas']}],
+['Resolución de ejercicios',{3:['Resolver ejercicios sobre {t} con el procedimiento adecuado','Ejercicios con procedimiento completo','Escala por pasos: planteamiento, proceso y resultado'],4:['Examinar ejercicios resueltos sobre {t} para localizar errores','Ejercicio corregido y explicado','Rúbrica: error, causa y corrección']}],
+['Práctica de laboratorio o taller',{3:['Ejecutar un procedimiento relacionado con {t} según el protocolo','Procedimiento realizado y bitácora','Guía de observación'],4:['Analizar los resultados de una práctica sobre {t}','Reporte con discusión de resultados','Rúbrica: datos, relaciones y fuentes de error'],6:['Diseñar un procedimiento propio para estudiar {t}','Protocolo con justificación','Rúbrica: viabilidad, control y sustento']}],
+['Estudio de caso',{4:['Diagnosticar un caso real sobre {t}, con sus causas y relaciones','Informe de análisis del caso','Rúbrica: evidencia, causas y relaciones'],5:['Recomendar una decisión ante un caso sobre {t}, con criterios explícitos','Dictamen con alternativas comparadas','Rúbrica: criterios, evidencia y justificación']}],
+['Aprendizaje basado en problemas',{3:['Aplicar {t} a un problema delimitado','Solución con procedimiento','Escala por pasos'],4:['Analizar un problema abierto relacionado con {t}','Planteamiento del problema y sus causas','Rúbrica: delimitación, causas y fuentes'],6:['Proponer una solución fundamentada a un problema real sobre {t}','Propuesta de solución','Rúbrica: pertinencia, viabilidad y sustento']}],
+['Proyecto',{5:['Justificar las decisiones de un proyecto sobre {t}','Memoria de decisiones','Rúbrica: criterios y evidencia'],6:['Desarrollar un proyecto para un contexto real que integre {t}','Producto o plan del proyecto','Rúbrica por avances: diagnóstico, diseño y producto']}],
+['Debate',{4:['Contrastar los argumentos a favor y en contra sobre {t}','Tabla de argumentos y supuestos','Rúbrica: fuentes y supuestos'],5:['Defender una postura sobre {t} con evidencia','Participación y postura escrita','Rúbrica: argumento, evidencia y réplica']}],
+['Ensayo',{4:['Analizar {t} desde dos enfoques teóricos','Ensayo analítico','Rúbrica: estructura, relaciones y fuentes'],5:['Argumentar una postura propia sobre {t}','Ensayo argumentativo','Rúbrica: tesis, evidencia y contraargumento']}],
+['Simulación o juego de roles',{3:['Utilizar {t} en una situación profesional simulada','Desempeño durante la simulación','Guía de observación'],5:['Valorar el desempeño en una simulación sobre {t}, con criterios profesionales','Informe de revisión posterior','Rúbrica: criterios y mejoras']}],
+['Investigación documental o de campo',{4:['Investigar {t} en un contexto específico','Informe de hallazgos','Rúbrica: método, análisis y conclusiones'],6:['Formular un protocolo de investigación sobre {t}','Protocolo','Rúbrica: pregunta, método y coherencia']}],
+['Exposición de los estudiantes',{2:['Explicar {t} con ejemplos propios','Presentación oral','Rúbrica: claridad y precisión'],4:['Comparar dos aplicaciones reales de {t}','Presentación con conclusiones propias','Rúbrica: comparación y conclusión'],5:['Sustentar una recomendación profesional sobre {t}','Presentación y respuesta a preguntas','Rúbrica: criterios y defensa']}],
+['Coevaluación entre pares',{5:['Evaluar el trabajo de un compañero sobre {t} con una rúbrica','Rúbrica llena con comentarios justificados','Revisión de la calidad de la retroalimentación']}],
+['Preguntas o cuestionario en clase',{1:['Mencionar los conceptos básicos de {t}','Respuestas del cuestionario','Clave de respuestas'],2:['Ejemplificar {t} en situaciones cotidianas','Ejemplos propios','Lista de cotejo']},'Úsalo como arranque y continúa con un caso, o cambia las preguntas por situaciones que obliguen a decidir y justificar.']];
+/* evaluaciones: nombre, min, max */
+const E=[['Examen de opción múltiple sobre conceptos',1,2],['Examen de opción múltiple con casos',3,4],['Preguntas cortas de definición',1,2],['Resumen o mapa conceptual',2,2],['Ejercicios con procedimiento',3,3],['Observación de una práctica o desempeño',3,3],['Informe de análisis de caso',4,5],['Reporte de práctica con discusión',3,4],['Ensayo argumentativo con rúbrica',4,5],['Debate con rúbrica',4,5],['Dictamen o recomendación justificada',5,5],['Coevaluación con rúbrica',5,5],['Proyecto o propuesta con rúbrica',5,6],['Prototipo o diseño con rúbrica',6,6],['Solo asistencia o participación',0,0]];
+
+/* identificar */
+const semOpts=Object.entries(S).map(([k,s])=>`<option value="${k}">${s[0]}</option>`).join('');
+['sem','sem2','sem3'].forEach(i=>{$(i).innerHTML=semOpts;$(i).value='fin'});
+$('act').innerHTML=$('aact').innerHTML=A.map((a,i)=>`<option value="${i}">${a[0]}</option>`).join('');
+$('aeva').innerHTML=E.map((a,i)=>`<option value="${i}">${a[0]}</option>`).join('');
+$('act').value=$('aact').value=5;
+$('stairs').innerHTML=L.slice(1).map((l,i)=>`<button data-l="${i+1}" style="height:${50+i*10}%" aria-label="Nivel ${i+1}, ${l.n}. Ver detalle"><b>${i+1}</b><span>${l.n}</span></button>`).join('');
+let lev=4;
+function identify(){
+ const r=parse($('obj').value),k=$('sem').value,T=S[k][1],sn=S[k][0].toLowerCase();
+ document.querySelectorAll('#stairs button').forEach(b=>b.classList.toggle('on',+b.dataset.l===r.l));
+ if(!r.l){$('diag').innerHTML=`<p class="verd">${$('obj').value.trim()?'No encontré un verbo que pueda clasificar':'Escribe un objetivo para ver su nivel'}</p><p>${r.gen?'«Desarrollar habilidades, conocimientos o competencias» es muy general para asignarle un nivel. ':''}${r.u?`No tengo registrado «${esc(r.u)}». `:''}Empieza con un verbo en infinitivo que describa algo observable, por ejemplo «Analizar», «Calcular» o «Diseñar».</p>`;$('ups').innerHTML='';return}
+ const n=[];if(r.why)n.push(r.why);
+ if(r.vago)n.push(`«${r.v}» no describe algo que puedas observar. Cámbialo por lo que el estudiante va a hacer para demostrarlo.`);
+ if(r.skill)n.push('Las habilidades, los conocimientos o las competencias en general no se observan. Nombra el desempeño concreto.');
+ if(DOBLE[r.v]&&!r.why&&!r.vago)n.push(`«${r.v}» cambia de nivel según la tarea: ${DOBLE[r.v]}. Confirma qué hará el estudiante.`);
+ if(r.second?.length)n.push(`Hay más de un verbo (también «${esc([...new Set(r.second.map(x=>x.v))].join('», «'))}»). El nivel se tomó del primero. Un objetivo con un solo verbo es más fácil de evaluar.`);
+ if(r.bare)n.push('Falta decir sobre qué contenido trabaja el estudiante.');
+ if(r.words>40)n.push('Pasa de 40 palabras. Conviene acortarlo.');
+ const mn=T[0],mx=T.at(-1),st=r.l<mn?`Está por debajo de lo sugerido para ${sn}: ${names(T)}. Puede servir para abrir la clase, no como su meta.`:r.l>mx?`Está por encima de lo sugerido para ${sn}: ${names(T)}. Es posible si das suficiente apoyo.`:`Corresponde a lo sugerido para ${sn}: ${names(T)}.`;
+ $('diag').innerHTML=`<p class="verd">Nivel ${r.l}, ${L[r.l].n}</p><p>${st}</p><ul class="note">${n.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ $('ups').innerHTML=`<h3>${r.l<mn?'Cómo subirlo de nivel':'Otras versiones para este semestre'}</h3><div class="sug">${T.filter(x=>x!==r.l||r.vago).map(x=>`<div><b>${L[x].n}</b>${fill(UP[x],r.topic)}</div>`).join('')}</div><p class="small">Son puntos de partida. Ajusta la redacción y nombra el caso, los datos o el producto.</p>`}
+function level(){
+ $('ltabs').innerHTML=L.slice(1).map((l,i)=>`<button id="lt${i+1}" data-l="${i+1}" aria-pressed="${lev===i+1}">${i+1}. ${l.n}</button>`).join('');
+ const l=L[lev];$('ldet').innerHTML=`<div><h3>${l.n}</h3><p>${l.q}</p><div class="verbs">${l.v.split(' ').map(v=>`<span>${v}</span>`).join('')}</div></div><dl><dt>Pregunta típica</dt><dd>${l.p}</dd><dt>Evidencia</dt><dd>${l.e}</dd><dt>Cómo confirmarlo</dt><dd>${l.c}</dd><dt>Cuándo usarlo en clase</dt><dd>${l.m}</dd></dl>`}
+$('ltabs').onclick=e=>{const b=e.target.closest('button');if(b){lev=+b.dataset.l;level();$('lt'+lev).focus()}};
+$('stairs').onclick=e=>{const b=e.target.closest('button');if(b){lev=+b.dataset.l;level();$('niveles').scrollIntoView()}};
+
+const M=[['Inicio','Activa lo que ya saben y plantea el reto de la sesión.',{ini:[[1],'Preguntas rápidas sobre la clase anterior.'],med:[[1,2],'Explicar un concepto previo con un ejemplo propio.'],fin:[[2,4],'Repaso muy breve y un caso que muestre un conflicto.']}],
+['Desarrollo','El estudiante trabaja con el contenido. Aquí se juega el nivel de la clase.',{ini:[[2,3],'Ejemplo resuelto y ejercicio guiado.'],med:[[3,4],'Resolver un problema y comparar métodos.'],fin:[[4,5,6],'Analizar un caso, valorar opciones y armar una propuesta.']}],
+['Cierre','Se comprueba el objetivo y se deja evidencia.',{ini:[[2,3],'Resumen propio o un ejercicio sin ayuda.'],med:[[4],'Explicar por qué un método funcionó mejor.'],fin:[[5,6],'Defender una decisión y recibir crítica de sus pares.']}]];
+$('moms').innerHTML=M.map(m=>`<div class="mom"><div><h3>${m[0]}</h3><p>${m[1]}</p></div>${Object.entries(m[2]).map(([k,c])=>`<div><b>${S[k][0]}</b><div class="mini" aria-hidden="true">${[1,2,3,4,5,6].map(i=>`<i class="${c[0].includes(i)?'on':''}" style="height:${20+i*13}%"></i>`).join('')}</div><b>${names(c[0]).replace(/ [oe] /,' y ')}</b><br>${c[1]}</div>`).join('')}</div>`).join('');
+
+/* recomendar */
+function recommend(){
+ const a=A[$('act').value],T=S[$('sem2').value][1],sn=S[$('sem2').value][0].toLowerCase(),t=$('tema').value.trim();
+ const ks=Object.keys(a[1]).map(Number),fit=ks.filter(k=>T.includes(k)),ord=[...fit.reverse(),...ks.filter(k=>!T.includes(k))];
+ const mx=Math.max(...ks);
+ $('recs').innerHTML=(fit.length?'':`<div class="warn"><b>${mx<T[0]?`Esta actividad por sí sola llega a ${L[mx].n}. Para ${sn} se sugiere ${names(T)}.`:`Esta actividad exige más de lo sugerido para ${sn}. Prepárala con práctica guiada.`}</b>${mx<T[0]&&a[2]?'<br>'+a[2]:''}</div>`)+
+ ord.map(k=>{const o=a[1][k],y=T.includes(k);return`<div class="rec"><div><h3>${L[k].n}</h3><span class="tag ${y?'y':''}">${y?'Recomendado':k<T[0]?'Solo como paso previo':'Requiere más apoyo'}</span></div><div><p class="o">${fill(o[0],t)}</p><button data-k="${k}">Revisar su alineación</button></div><p><em>Evidencia</em>${o[1]}</p><p><em>Cómo evaluarla</em>${o[2]}</p></div>`}).join('')}
+$('recs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,a=A[$('act').value];
+ $('aobj').value=contr(a[1][k][0].replaceAll('{t}',$('tema').value.trim()||'el tema de la clase'));$('aact').value=$('act').value;$('sem3').value=$('sem2').value;
+ align();save();$('alinear').scrollIntoView()};
+
+/* alinear */
+let plain='';
+const STOP=new Set('para como sobre entre desde hasta con sin los las una unos unas del que por sus este esta estos estas caso real criterios explicitos evidencia estudiante alumno alumnos estudiantes tema clase principales diferentes propio propios contexto'.split(' '));
+const cw=t=>new Set((norm(t).match(/[a-zñ]{4,}/g)||[]).filter(w=>!STOP.has(w)&&!Object.hasOwn(STRONG,w)).map(w=>w.slice(0,6)));
+function align(){
+ const c=parse($('carta').value),o=parse($('aobj').value),a=A[$('aact').value],ak=Object.keys(a[1]).map(Number),e=E[$('aeva').value],T=S[$('sem3').value][1],sn=S[$('sem3').value][0].toLowerCase();
+ const er=[];for(let i=e[1];i&&i<=e[2];i++)er.push(i);
+ const cols=[['Carta',c.l?[c.l]:[]],['Objetivo',o.l?[o.l]:[]],['Actividad',ak],['Evalua\u00ADción',er]];
+ $('map').innerHTML='<span></span>'+cols.map(x=>`<span class="h">${x[0]}</span>`).join('')+[6,5,4,3,2,1].map(l=>`<span class="l">${L[l].n}</span>`+cols.map((x,j)=>`<i class="${x[1].includes(l)?(j?'on':'goal'):''}"></i>`).join('')).join('');
+ $('map').setAttribute('aria-label',cols.map(x=>x[0].replace('\u00AD','')+': '+(x[1].length?names(x[1]):'sin nivel')).join('. '));
+ const R=[];/* [ok,titulo,texto] */
+ if(!c.l)R.push([0,'Carta descriptiva','No encontré un verbo clasificable. Copia el propósito empezando por su verbo.']);
+ if(!o.l)R.push([0,'Objetivo de clase','No encontré un verbo clasificable. Empieza con un verbo observable en infinitivo.']);
+ if(c.l&&o.l){
+  if(o.l<c.l)R.push([0,'Carta y objetivo',`La carta pide ${L[c.l].n} y tu clase se queda en ${L[o.l].n}. Si es una sesión de preparación, planea cuál llegará a la meta. Si no, prueba con: «${contr(UP[c.l].replaceAll('{t}',o.topic||'el tema de la clase'))}».`]);
+  else if(o.l>c.l)R.push([1,'Carta y objetivo',`Tu clase pide ${L[o.l].n}, más que la carta (${L[c.l].n}). Es válido si primero aseguras el nivel de la carta.`]);
+  else R.push([1,'Carta y objetivo',`Los dos piden ${L[c.l].n}.`]);
+  const A1=cw($('carta').value),B1=cw($('aobj').value);if(A1.size&&B1.size&&![...B1].some(w=>A1.has(w)))R.push([0,'Contenido','El objetivo y la carta no comparten palabras de contenido. Confirma que el tema pertenece a esa unidad del programa.'])}
+ if(o.l){
+  const mn=Math.min(...ak),mx=Math.max(...ak);
+  if(ak.includes(o.l)||(o.l>mn&&o.l<mx))R.push([1,'Objetivo y actividad',`«${a[0]}» permite practicar ${L[o.l].n}.`]);
+  else{const alt=A.filter(x=>x[1][o.l]).slice(0,3).map(x=>x[0].toLowerCase()).join(', ');R.push([0,'Objetivo y actividad',o.l>mx?`«${a[0]}» llega a ${L[mx].n} y tu objetivo pide ${L[o.l].n}. Actividades que sí lo alcanzan: ${alt}.`:`«${a[0]}» exige al menos ${L[mn].n} y tu objetivo solo pide ${L[o.l].n}. La actividad da para más: sube el objetivo.`])}
+  const alt=E.filter(x=>x[1]<=o.l&&x[2]>=o.l).slice(0,3).map(x=>x[0].toLowerCase()).join(', ');
+  if(!e[1])R.push([0,'Objetivo y evaluación',`La asistencia o la participación no demuestran el objetivo. Para ${L[o.l].n} puedes usar: ${alt}.`]);
+  else if(o.l>e[2])R.push([0,'Objetivo y evaluación',`Evalúas hasta ${L[e[2]].n}, pero el objetivo pide ${L[o.l].n}. Puedes usar: ${alt}.`]);
+  else if(o.l<e[1])R.push([0,'Objetivo y evaluación',`La evaluación exige ${L[e[1]].n} y el objetivo solo ${L[o.l].n}. Se calificaría algo que la clase no anunció. Sube el objetivo o usa: ${alt}.`]);
+  else R.push([1,'Objetivo y evaluación',`La evaluación recoge evidencia de ${L[o.l].n}.`]);
+  if(c.l&&e[2]<c.l&&o.l<c.l)R.push([0,'Carta y evaluación',`Con esta evaluación no sabrás si alcanzan ${L[c.l].n}, que es lo que pide el programa.`]);
+  if(o.l<T[0])R.push([0,'Semestre',`Para ${sn} se sugiere ${names(T)} como meta de la clase.`])}
+ const bad=R.filter(r=>!r[0]).length,head=bad?`${bad} ${bad>1?'puntos':'punto'} por corregir`:'La clase está alineada';
+ $('ares').innerHTML=`<p class="verd">${head}</p><ul class="note">${R.sort((x,y)=>x[0]-y[0]).map(r=>`<li><b style="color:var(${r[0]?'--ok':'--red'})">${r[1]}: ${r[0]?'bien':'revisar'}.</b> ${esc(r[2])}</li>`).join('')}</ul>`;
+ plain=`Carta descriptiva: ${$('carta').value}\nObjetivo de clase: ${$('aobj').value}\nActividad: ${a[0]}\nEvaluación: ${e[0]}\nGrupo: ${S[$('sem3').value][0]}\n\n${head}\n`+R.map(r=>`- ${r[1]} (${r[0]?'bien':'revisar'}): ${r[2]}`).join('\n')}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(plain);$('copied').textContent='Copiado. Pégalo en tu planeación.'}catch{$('copied').textContent='El navegador no permitió copiar. Selecciona el texto de arriba.'}};
+
+/* práctica */
+const lv=L.slice(1).map(l=>l.n);
+const Q=[['«Enumerar las etapas del proceso administrativo.» ¿Qué nivel es?',lv,0,'Se recupera una lista ya aprendida.'],
+['«Elaborar un resumen del capítulo 3.» ¿Qué nivel es?',lv,1,'«Elaborar» suena a Crear, pero resumir solo demuestra comprensión.'],
+['«Calcular la dosis de un medicamento según el peso del paciente.» ¿Qué nivel es?',lv,2,'Se usa un procedimiento conocido con datos concretos.'],
+['«Identificar las causas de una falla a partir de los registros del equipo.» ¿Qué nivel es?',lv,3,'Aunque el verbo es «identificar», hay que descubrir relaciones que no están dadas.'],
+['«Seleccionar la mejor de tres propuestas y justificarla con criterios técnicos.» ¿Qué nivel es?',lv,4,'Hay un juicio sostenido con criterios.'],
+['«Formular un plan de intervención para una comunidad real.» ¿Qué nivel es?',lv,5,'El estudiante produce una propuesta nueva con decisiones propias.'],
+['En octavo semestre, ¿dónde encaja mejor una pregunta de definición?',['En los primeros minutos, para activar conocimientos','Como objetivo principal de la sesión','Como evaluación final de la unidad'],0,'Recordar sirve de arranque. La meta de la sesión debe pedir más.'],
+['El objetivo es «Evaluar la viabilidad de un proyecto». ¿Qué evaluación está alineada?',['Examen de opción múltiple sobre definiciones','Dictamen con criterios y evidencia','Mapa conceptual de indicadores'],1,'Solo el dictamen obliga a emitir y sostener un juicio.'],
+['La carta pide «Diseñar una estrategia» y todas las clases piden «Comprender» conceptos. ¿Qué conviene hacer?',['Bajar lo que pide la carta','Agregar más lecturas','Escalonar las sesiones hasta que el estudiante diseñe'],2,'Las primeras sesiones pueden ser de base, pero la secuencia debe llegar al nivel del programa.'],
+['Quieres hacer un debate en últimos semestres. ¿Qué objetivo le corresponde?',['Conocer las posturas sobre el tema','Defender una postura con evidencia','Listar argumentos a favor'],1,'El debate permite argumentar y juzgar. Los otros dos lo desaprovechan.']];
+let z={i:0,s:[]};
+function quiz(){
+ if(z.i>=Q.length){const ok=z.s.filter((x,i)=>x===Q[i][2]).length,f=Q.filter((q,i)=>z.s[i]!==q[2]);$('quiz').innerHTML=`<p class="q">${ok} de ${Q.length} respuestas correctas</p>${f.length?`<p>Repasa estas situaciones:</p><ul class="note">${f.map(q=>`<li><b>${q[0]}</b><br>${q[1][q[2]]}. ${q[3]}</li>`).join('')}</ul>`:'<p>Dominas la clasificación. Ahora revisa la alineación de una clase tuya.</p>'}<button class="main" id="qr">Volver a empezar</button>`;return}
+ const q=Q[z.i],s=z.s[z.i],d=s!=null;
+ $('quiz').innerHTML=`<p>Situación ${z.i+1} de ${Q.length}</p><p class="q">${q[0]}</p><div class="opts ${q[1].length<6?'long':''}">${q[1].map((o,i)=>`<button data-o="${i}" ${d?'disabled':''} class="${d?i===q[2]?'good':i===s?'bad':'':''}">${o}</button>`).join('')}</div>${d?`<p><b>${s===q[2]?'Correcto.':'La respuesta es: '+q[1][q[2]]+'.'}</b> ${q[3]}</p><button class="main" id="qn">${z.i<Q.length-1?'Siguiente':'Ver resultado'}</button>`:''}`}
+$('quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o!=null)z.s[z.i]=+b.dataset.o;else if(b.id==='qn')z.i++;else z={i:0,s:[]};quiz();save();($('qn')||$('qr')||$('quiz').querySelector('.opts button'))?.focus({preventScroll:true})};
+
+/* estado */
+const F=['obj','sem','act','tema','sem2','carta','aobj','aact','aeva','sem3'],state=()=>({f:Object.fromEntries(F.map(i=>[i,$(i).value])),z,lev});
+const save=()=>{try{localStorage.setItem('bloom1',JSON.stringify(state()))}catch{}};
+function start(d){if(!d?.f)try{d=JSON.parse(localStorage.getItem('bloom1'))}catch{}
+ if(d?.f){F.forEach(i=>{if(typeof d.f[i]==='string'){const o=$(i).value;$(i).value=d.f[i];if($(i).tagName==='SELECT'&&$(i).selectedIndex<0)$(i).value=o}});if(Array.isArray(d.z?.s))z={i:+d.z.i||0,s:d.z.s};if(L[d.lev])lev=d.lev}
+ identify();level();recommend();align();quiz()}
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='obj'||i==='sem')identify();else if(['act','tema','sem2'].includes(i))recommend();else{align();$('copied').textContent=''}save()});
+start();const hot=window.claude?.hot;hot?.snapshot?.(state);hot?.ready?.(d=>{if(d?.f)start(d)});
+window.__parse=parse;
+}</script></body></html>
